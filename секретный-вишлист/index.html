@@ -1,0 +1,114 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Секретный Вишлист ✨</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-purple: #7B2CBF;
+            --main-pink: #FFB6C1;
+            --accent-green: #9DF9AC;
+            --accent-yellow: #FFD93D;
+            --accent-coral: #FF85A1;
+            --border-width: 4px;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--main-pink);
+            background-image: radial-gradient(#ffffff 2px, transparent 2px);
+            background-size: 40px 40px;
+            min-height: 100vh;
+            color: #1a1a1a;
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4, .font-display {
+            font-family: 'Space Grotesk', sans-serif;
+            letter-spacing: -0.04em;
+            text-transform: uppercase;
+        }
+
+        .bubble-card {
+            border: var(--border-width) solid #1a1a1a;
+            border-radius: 32px;
+            background: #ffffff;
+            box-shadow: 8px 8px 0px #1a1a1a;
+            transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            overflow: hidden;
+        }
+        
+        .bubble-card:hover {
+            transform: translate(-4px, -4px);
+            box-shadow: 12px 12px 0px #1a1a1a;
+        }
+
+        .pill-input {
+            border: var(--border-width) solid #1a1a1a;
+            border-radius: 999px;
+            padding: 14px 28px;
+            outline: none;
+            background: #ffffff;
+            transition: all 0.2s ease;
+            font-weight: 700;
+        }
+
+        .pill-input:focus {
+            box-shadow: 0 0 0 4px var(--primary-purple);
+        }
+
+        /* Анимации появления */
+        @keyframes popIn {
+            0% { transform: scale(0.95); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .animate-pop {
+            animation: popIn 0.3s ease-out forwards;
+        }
+
+        .animate-slide-up {
+            animation: slideUp 0.4s ease-out forwards;
+        }
+
+        .bg-blur-blob {
+            position: fixed;
+            z-index: -2;
+            filter: blur(120px);
+            opacity: 0.4;
+            border-radius: 50%;
+            pointer-events: none;
+        }
+    </style>
+<script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@^19.2.4",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.4/",
+    "react-router-dom": "https://esm.sh/react-router-dom@^7.13.0",
+    "react/": "https://esm.sh/react@^19.2.4/",
+    "lucide-react": "https://esm.sh/lucide-react@0.460.0",
+    "@google/genai": "https://esm.sh/@google/genai@^1.39.0"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+<body>
+    <div class="bg-blur-blob w-[600px] h-[600px] bg-[#9DF9AC] -top-40 -left-40"></div>
+    <div class="bg-blur-blob w-[600px] h-[600px] bg-[#7B2CBF] top-1/2 -right-40"></div>
+    <div id="root"></div>
+<script type="module" src="/index.tsx"></script>
+</body>
+</html>
